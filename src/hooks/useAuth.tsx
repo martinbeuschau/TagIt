@@ -33,10 +33,48 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!firebaseUser) return;
-    const unsubProfile = onSnapshot(doc(db, 'users', firebaseUser.uid), (snap) => {
-      if (snap.exists()) setUserProfile(snap.data());
-      setLoading(false);
-    });
+    const unsubProfile = onSnapshot(
+      doc(db, 'users', firebaseUser.uid),
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          // Defaults for fields that may be missing on older accounts
+          setUserProfile({
+            role: 'user',
+            tagName: null,
+            roundsPlayed: 0,
+            wins: 0,
+            totalBirdies: 0,
+            totalEagles: 0,
+            bestTagNumber: null,
+            currentTagNumber: null,
+            ...data,
+          });
+        } else {
+          // Document missing entirely — create minimal profile from auth
+          setUserProfile({
+            id: firebaseUser.uid,
+            email: firebaseUser.email ?? '',
+            displayName: firebaseUser.displayName ?? 'Ukendt',
+            initials: (firebaseUser.displayName ?? 'U').slice(0, 2).toUpperCase(),
+            avatarColor: '#2D6A4F',
+            role: 'user',
+            currentTagNumber: null,
+            roundsPlayed: 0,
+            wins: 0,
+            totalBirdies: 0,
+            totalEagles: 0,
+            bestTagNumber: null,
+            tagName: null,
+          });
+        }
+        setLoading(false);
+      },
+      (error) => {
+        console.error('Firestore profile error:', error.code, error.message);
+        setLoading(false);
+      }
+    );
     return unsubProfile;
   }, [firebaseUser]);
 
