@@ -7,13 +7,12 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } f
 
 // 🔧 INDSÆT DIN FIREBASE CONFIG HER
 const firebaseConfig = {
- apiKey: "AIzaSyDmGEevYh-iUamd1ALn-5H4SfMk4gH9M7o",
-   authDomain: "tagit-app-ae11a.firebaseapp.com",
-   projectId: "tagit-app-ae11a",
-   storageBucket: "tagit-app-ae11a.firebasestorage.app",
-   messagingSenderId: "708125792772",
-   appId: "1:708125792772:web:1ea96dc03840da7360b351",
-   measurementId: "G-PTNFXNK3RM",
+  apiKey: 'DIN_API_KEY',
+  authDomain: 'DIT_PROJEKT.firebaseapp.com',
+  projectId: 'DIT_PROJEKT_ID',
+  storageBucket: 'DIT_PROJEKT.appspot.com',
+  messagingSenderId: 'DIN_SENDER_ID',
+  appId: 'DIN_APP_ID',
 };
 
 const app = initializeApp(firebaseConfig);

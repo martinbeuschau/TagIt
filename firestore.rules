@@ -1,9 +1,25 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    // Users can read all profiles, only write their own
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Bag tags readable by all authenticated users, written by backend/functions
+    match /bagtags/{tagId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Rounds readable by all, created by authenticated users
+    match /rounds/{roundId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if false; // Rounds are immutable once saved
     }
   }
 }

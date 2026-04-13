@@ -11,7 +11,6 @@ const firebaseConfig = {
   storageBucket: "tagit-app-ae11a.firebasestorage.app",
   messagingSenderId: "708125792772",
   appId: "1:708125792772:web:1ea96dc03840da7360b351",
-  measurementId: "G-PTNFXNK3RM"
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
